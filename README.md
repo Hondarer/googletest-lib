@@ -1,6 +1,6 @@
 # googletest-lib
 
-GoogleTest 1.17.0 のヘッダーとコンパイル済みライブラリを配布する repo です。
+GoogleTest 1.18.0 のヘッダーとコンパイル済みライブラリを配布する repo です。
 
 source: [google/googletest](https://github.com/google/googletest)
 
@@ -20,7 +20,7 @@ Windows では `/MD`、`/MDd`、`/MT`、`/MTd` に対応したライブラリと
 ### Linux
 
 ```bash
-g++ -std=c++14 test_sample.cpp \
+g++ -std=c++17 test_sample.cpp \
   -I /path/to/googletest-lib/include \
   -L /path/to/googletest-lib/lib/linux_el8_x64 \
   -lgtest -lgtest_main -pthread \
@@ -30,7 +30,7 @@ g++ -std=c++14 test_sample.cpp \
 ### Windows
 
 ```text
-cl /EHsc /MD /std:c++14 test_sample.cpp ^
+cl /EHsc /MD /std:c++17 test_sample.cpp ^
   /I C:\path\to\googletest-lib\include ^
   /link ^
   /LIBPATH:C:\path\to\googletest-lib\lib\windows_x64\md ^
