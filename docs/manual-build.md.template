@@ -24,7 +24,7 @@ Linux 環境で gcc/g++ を使用して静的ライブラリ (.a) をビルド�
 ### 前提条件
 
 - gcc/g++ コンパイラ
-- CMake 3.5 以降
+- CMake 3.16 以降
 - make
 - googletest ソース コード
 
@@ -213,7 +213,7 @@ int main(int argc, char **argv) {
 
 ```bash
 # 静的ライブラリを使用
-g++ -std=c++14 test_sample.cpp \
+g++ -std=c++17 test_sample.cpp \
   -I build-static-release/installed/usr/local/include \
   -L build-static-release/installed/usr/local/lib \
   -lgtest -lgtest_main -pthread \

@@ -2,13 +2,15 @@
 
 ## バージョンを更新する方法
 
-1. TARGET_GTEST_VERSION ファイルを編集します。
+1. タグが指すコミットを確かめます。リリースのページに記載されたコミットと一致しない場合は、更新を中止します。
 
    ```bash
-   echo "1.18.0" > TARGET_GTEST_VERSION
+   git ls-remote https://github.com/google/googletest.git refs/tags/v1.18.0 'refs/tags/v1.18.0^{}'
    ```
 
-2. 変更をコミット・プッシュします。
+2. TARGET_GTEST_VERSION ファイルの、版を書いた行 (最後の行) を編集します。
+
+3. 変更をコミット・プッシュします。
 
    ```bash
    git add TARGET_GTEST_VERSION
@@ -16,7 +18,7 @@
    git push
    ```
 
-3. GitHub Actions が次の処理を自動実行します。
+4. GitHub Actions が次の処理を自動実行します。
     - GoogleTest v1.18.0 をクローン
     - Linux/Windows 向けにビルド
     - ドキュメント (README.md、manual-build.md) を生成
@@ -30,6 +32,12 @@
 - [ ] manual-build.md にバージョン 1.18.0 が表示される
 - [ ] lib/ ディレクトリに新しいビルドが含まれる
 - [ ] include/ ヘッダーが更新される
+
+## 利用側での更新の取り込み
+
+このリポジトリを参照するワークスペースで更新を取り込んだ後は、最初に 1 回、ワークスペースのルートで `make` を実行します。
+
+古い版のヘッダーで作った mock のライブラリと、新しい版の GoogleMock を一緒にリンクすると、同じ型の定義が食い違い、テストが異常終了したり終わらなくなったりするおそれがあります。1 つのディレクトリだけを `make` すると、依存先の mock のライブラリが古いまま残ることがあります。ルートの `make` は、依存の順にすべてを作り直します。
 
 ## 重要な注意事項
 
